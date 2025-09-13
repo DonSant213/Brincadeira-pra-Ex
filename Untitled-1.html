@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz do Amor ❤️</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ffcce0;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      font-family: "Segoe Script", cursive;
+      font-size: 2.5rem;
+      margin-top: 30px;
+      color: #d63384;
+    }
+    #quiz-container {
+      margin-top: 60px;
+    }
+    .question {
+      font-size: 1.5rem;
+      margin: 20px 0;
+      color: #a60059;
+    }
+    input {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #a60059;
+      text-align: center;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff66a3;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e0558f;
+    }
+    #final {
+      display: none;
+      margin-top: 50px;
+    }
+    #final-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    #final iframe {
+      border-radius: 20px;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+    }
+    #final p {
+      font-size: 1.5rem;
+      color: #a60059;
+      max-width: 500px;
+    }
+    /* Player de áudio invisível */
+    #bg-music {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Nosso Quiz do Amor 💖</h1>
+
+  <div id="quiz-container">
+    <div id="question-container"></div>
+    <input type="text" id="answer" placeholder="Digite sua resposta">
+    <br>
+    <button onclick="checkAnswer()">Responder</button>
+    <p id="feedback"></p>
+  </div>
+
+  <div id="final">
+    <div id="final-content">
+      <iframe width="315" height="560"
+        src="https://www.youtube.com/embed/vnx_EtDvlEM"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+      <p>"a gente foi pra valer, mesmo crianças nos amamos né?"</p>
+    </div>
+  </div>
+
+  <!-- Player invisível da música de fundo -->
+  <iframe 
+    id="bg-music"
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/KQEpor0Pr7s?autoplay=1&loop=1&playlist=KQEpor0Pr7s"
+    frameborder="0"
+    allow="autoplay"
+  ></iframe>
+
+  <script>
+    const questions = [
+      { q: "Que dia eu te pedi em namoro (xx/xx)", a: ["14/09"] },
+      { q: "Qual apelido que eu te dei é uma fruta", a: ["pitayazinha", "Pitayazinha"] },
+      { q: "Quem é seu ex favorito (primeiro nome)", a: ["guilherme", "Guilherme"] }
+    ];
+
+    let currentQuestion = 0;
+
+    function showQuestion() {
+      document.getElementById("question-container").innerText = questions[currentQuestion].q;
+      document.getElementById("answer").value = "";
+      document.getElementById("feedback").innerText = "";
+    }
+
+    function checkAnswer() {
+      const answer = document.getElementById("answer").value.trim();
+      if (questions[currentQuestion].a.includes(answer)) {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+          showQuestion();
+        } else {
+          endQuiz();
+        }
+      } else {
+        document.getElementById("feedback").innerText = "Resposta errada, tenta de novo!";
+      }
+    }
+
+    function endQuiz() {
+      document.getElementById("quiz-container").style.display = "none";
+      document.getElementById("final").style.display = "block";
+
+      // Para a música de fundo
+      document.getElementById("bg-music").src = "";
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
